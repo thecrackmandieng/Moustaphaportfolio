@@ -9,6 +9,7 @@ import {
   YEARS_OF_EXPERIENCE
 } from './portfolio.data';
 import { RevealDirective } from './reveal.directive';
+import { SpotlightDirective } from './spotlight.directive';
 
 const ALL_PROJECTS = [...EXPERIENCES.flatMap((xp) => xp.projects), ...PROJECTS];
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.skills);
@@ -29,7 +30,7 @@ const INTRO_TEXT =
 
 @Component({
   selector: 'app-root',
-  imports: [RevealDirective, CountUpDirective],
+  imports: [RevealDirective, CountUpDirective, SpotlightDirective],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -38,6 +39,7 @@ export class AppComponent {
   readonly current = EXPERIENCES[0];
   readonly experiences = EXPERIENCES;
   readonly skillGroups = SKILL_GROUPS;
+  readonly skills = ALL_SKILLS;
   readonly formations = FORMATIONS;
   readonly liveApps = LIVE_APPS;
   readonly otherProjects = PROJECTS.filter((project) => !project.image);
