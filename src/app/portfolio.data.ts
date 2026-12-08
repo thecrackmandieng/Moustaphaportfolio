@@ -150,14 +150,16 @@ export const EXPERIENCES: readonly Experience[] = [
       },
       {
         icon: '🏥',
-        name: 'Diante Pharma',
+        name: 'Jant Pharma',
         summary: 'Plateforme médicale mobile & web (hôpitaux & militaire)',
         bullets: [
           'Solution déployée dans plusieurs centres hospitaliers et structures militaires',
           'Gestion des patients, dossiers médicaux, accès sécurisé multi-structures',
           'Centralisation et protection des données médicales critiques'
         ],
-        techs: ['Ionic', 'PHP', 'API REST', 'MySQL', 'PostgreSQL']
+        techs: ['Ionic', 'PHP', 'API REST', 'MySQL', 'PostgreSQL'],
+        url: 'https://pharma.jant.tech/3.3.5/#/public/login',
+        image: 'assets/jant-pharma.webp'
       }
     ]
   },
