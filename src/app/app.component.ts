@@ -1,196 +1,131 @@
-import { AfterViewInit, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild
+} from '@angular/core';
+import { CountUpDirective } from './count-up.directive';
+import {
+  CONTACT,
+  EXPERIENCES,
+  FORMATIONS,
+  PROJECTS,
+  SKILL_GROUPS,
+  YEARS_OF_EXPERIENCE
+} from './portfolio.data';
+import { RevealDirective } from './reveal.directive';
+
+const HOVERABLE = 'a,button,.proj-card,.form-card,.contact-item';
+const CURSOR_SIZE = 10;
+const RING_SIZE = 38;
+const RING_EASING = 0.12;
+
+const ALL_PROJECTS = [...EXPERIENCES.flatMap((xp) => xp.projects), ...PROJECTS];
+const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.skills);
+
+/** « a, b et c » */
+const frenchList = (items: readonly string[]): string =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items.at(-1)}`;
+
+const INTRO_TEXT =
+  'Je suis Moustapha Dieng, développeur Full Stack et mobile basé à Dakar. ' +
+  `${EXPERIENCES[0].role} chez ${EXPERIENCES[0].company} ${EXPERIENCES[0].period.toLowerCase()}, ` +
+  `j'ai aussi travaillé chez ${frenchList(EXPERIENCES.slice(1).map((xp) => xp.company))}. ` +
+  "Formé à Simplon Sénégal et à l'Université de Bambey, je publie des applications mobiles sur les stores. " +
+  `Mon stack : ${frenchList(ALL_SKILLS.map((skill) => skill.name.replaceAll(' / ', ', ')))}. ` +
+  `J'ai réalisé ${frenchList(ALL_PROJECTS.map((project) => `${project.name}, ${project.summary.replaceAll('&', 'et')}`))}. ` +
+  `Vous pouvez me contacter au ${CONTACT.phone} ou par email à ${CONTACT.email}.`;
 
 @Component({
   selector: 'app-root',
+  imports: [RevealDirective, CountUpDirective],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AppComponent implements AfterViewInit {
-  ngAfterViewInit(): void {
-    this.initCursor();
-    this.initReveal();
-    this.initSkillBars();
-    this.initCountUp();
-    this.initIntroSpeech();
-  }
+export class AppComponent {
+  readonly contact = CONTACT;
+  readonly skillGroups = SKILL_GROUPS;
+  readonly experiences = EXPERIENCES;
+  readonly projects = PROJECTS;
+  readonly formations = FORMATIONS;
+  readonly year = new Date().getFullYear();
+  readonly stats = [
+    { value: ALL_PROJECTS.length, label: 'Projets réalisés' },
+    { value: EXPERIENCES.length, label: 'Stages & CDD' },
+    { value: ALL_SKILLS.length, label: 'Technologies' },
+    { value: YEARS_OF_EXPERIENCE, label: "Années d'XP" }
+  ] as const;
+  readonly speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  readonly audioPlayed = signal(false);
+  readonly menuOpen = signal(false);
 
-  private initCursor(): void {
-    const cursor = document.getElementById('cursor') as HTMLElement | null;
-    const ring = document.getElementById('cursorRing') as HTMLElement | null;
-    if (!cursor || !ring) {
-      return;
-    }
+  private readonly cursor = viewChild.required<ElementRef<HTMLElement>>('cursor');
+  private readonly ring = viewChild.required<ElementRef<HTMLElement>>('cursorRing');
 
-    let mx = 0;
-    let my = 0;
-    let rx = 0;
-    let ry = 0;
+  constructor() {
+    const zone = inject(NgZone);
+    const destroyRef = inject(DestroyRef);
 
-    document.addEventListener('mousemove', (event) => {
-      mx = event.clientX;
-      my = event.clientY;
-      cursor.style.left = `${mx - 5}px`;
-      cursor.style.top = `${my - 5}px`;
-    });
-
-    const animateRing = () => {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = `${rx - 19}px`;
-      ring.style.top = `${ry - 19}px`;
-      requestAnimationFrame(animateRing);
-    };
-    animateRing();
-
-    document
-      .querySelectorAll<HTMLElement>('a,button,.proj-card,.form-card,.contact-item')
-      .forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          cursor.style.transform = 'scale(2.5)';
-          ring.style.transform = 'scale(1.5)';
-          ring.style.opacity = '0.8';
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.style.transform = 'scale(1)';
-          ring.style.transform = 'scale(1)';
-          ring.style.opacity = '0.5';
-        });
-      });
-  }
-
-  private initReveal(): void {
-    const reveals = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-    if (reveals.length === 0) {
-      return;
-    }
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
-    );
-
-    reveals.forEach((el) => obs.observe(el));
-  }
-
-  private initSkillBars(): void {
-    const groups = Array.from(document.querySelectorAll<HTMLElement>('.skill-group'));
-    if (groups.length === 0) {
-      return;
-    }
-
-    const skillObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-          (entry.target as HTMLElement)
-            .querySelectorAll<HTMLElement>('.skill-bar')
-            .forEach((bar) => {
-              const width = bar.dataset['width'];
-              if (width) {
-                bar.style.width = `${width}%`;
-              }
-            });
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    groups.forEach((group) => skillObs.observe(group));
-  }
-
-  private initCountUp(): void {
-    const items = Array.from(document.querySelectorAll<HTMLElement>('.stat-item'));
-    if (items.length === 0) {
-      return;
-    }
-
-    const countObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-          const el = entry.target.querySelector<HTMLElement>('[data-count]');
-          if (!el) {
-            return;
-          }
-          const countEl = el as HTMLElement & { animated?: boolean };
-          if (countEl.animated) {
-            return;
-          }
-          countEl.animated = true;
-          const target = Number(countEl.dataset['count'] ?? 0);
-          let current = 0;
-          const step = () => {
-            current += Math.ceil(target / 30);
-            if (current >= target) {
-              countEl.textContent = String(target);
-              return;
-            }
-            countEl.textContent = String(current);
-            requestAnimationFrame(step);
-          };
-          step();
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    items.forEach((item) => countObs.observe(item));
-  }
-
-  private initIntroSpeech(): void {
-    const speech = window.speechSynthesis;
-    if (!speech || typeof SpeechSynthesisUtterance === 'undefined') {
-      return;
-    }
-
-    const introText =
-      "Je suis Moustapha Dieng, développeur Full Stack et mobile basé à Dakar. " +
-      "Formé à Simplon Sénégal et à l'Université de Bambey, " +
-      "j'ai travaillé chez JANT TECH, Akila Intelligence et GANDAL IT. " +
-      "Mon stack : Ionic, Angular, React, Flutter, HTML, CSS, JavaScript, " +
-      "PHP, Laravel, Node.js, Spring Boot, MySQL, PostgreSQL et MongoDB. " +
-      "J'ai réalisé AfricaRent, une plateforme de gestion de location de voitures, " +
-      "Diante Pharma, une plateforme médicale pour hôpitaux et militaires, " +
-      "Akila Drive pour la location de voitures, YAKALMA pour la restauration et la livraison, " +
-      "SmartFuel, un système intelligent pour stations-service, " +
-      "Arrosage Automatique, un système IoT avec capteurs d'humidité, " +
-      "Yakar, une solution IoT de surveillance température et humidité, " +
-      "SunuPointage, un système de pointage par cartes RFID, " +
-      "MiniBank, une plateforme bancaire numérique, " +
-      "et Gestion d'École pour le suivi scolaire et les présences. " +
-      "Vous pouvez me contacter au 77 085 93 47 ou par email à Moustaphadieng0405@gmail.com.";
-      "Je conçois des applications mobiles et des solutions IoT qui tournent dans le monde réel.";
-
-    const speakOnce = () => {
-      if (speech.speaking) {
+    // Le curseur bouge à chaque pixel : on reste hors zone pour ne déclencher aucune détection de changement.
+    afterNextRender(() => {
+      // Sur écran tactile, le curseur personnalisé est masqué : inutile de faire tourner l'animation.
+      if (!matchMedia('(hover: hover)').matches) {
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(introText);
-      utterance.lang = 'fr-FR';
-      utterance.rate = 1;
-      utterance.pitch = 1;
-      speech.speak(utterance);
-    };
+      zone.runOutsideAngular(() => {
+        const cursor = this.cursor().nativeElement;
+        const ring = this.ring().nativeElement;
+        let mouseX = 0;
+        let mouseY = 0;
+        let ringX = 0;
+        let ringY = 0;
+        let frameId = 0;
 
-    // Try on load (may be blocked by the browser).
-    setTimeout(speakOnce, 300);
+        const onMove = (event: MouseEvent) => {
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+          cursor.style.left = `${mouseX - CURSOR_SIZE / 2}px`;
+          cursor.style.top = `${mouseY - CURSOR_SIZE / 2}px`;
+        };
+        const onHover = (event: MouseEvent) => {
+          const hovering = event.type === 'mouseover' && !!(event.target as Element).closest(HOVERABLE);
+          cursor.style.transform = hovering ? 'scale(2.5)' : 'scale(1)';
+          ring.style.transform = hovering ? 'scale(1.5)' : 'scale(1)';
+          ring.style.opacity = hovering ? '0.8' : '0.5';
+        };
+        const animateRing = () => {
+          ringX += (mouseX - ringX) * RING_EASING;
+          ringY += (mouseY - ringY) * RING_EASING;
+          ring.style.left = `${ringX - RING_SIZE / 2}px`;
+          ring.style.top = `${ringY - RING_SIZE / 2}px`;
+          frameId = requestAnimationFrame(animateRing);
+        };
 
-    const audioBtn = document.getElementById('audioBtn') as HTMLButtonElement | null;
-    if (audioBtn) {
-      audioBtn.addEventListener('click', () => {
-        speakOnce();
-        audioBtn.style.display = 'none';
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseover', onHover);
+        document.addEventListener('mouseout', onHover);
+        animateRing();
+
+        destroyRef.onDestroy(() => {
+          cancelAnimationFrame(frameId);
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseover', onHover);
+          document.removeEventListener('mouseout', onHover);
+        });
       });
-    }
+    });
+  }
+
+  speakIntro(): void {
+    const utterance = new SpeechSynthesisUtterance(INTRO_TEXT);
+    utterance.lang = 'fr-FR';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+    this.audioPlayed.set(true);
   }
 }
