@@ -110,7 +110,7 @@ section{padding:100px 60px;}
 .tl-badge{padding:4px 12px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
 .tl-badge.stage{background:rgba(0,201,255,0.15);color:var(--cyan);border:1px solid rgba(0,201,255,0.3);}
 .tl-badge.cdd,.tl-badge.current{background:var(--cyan);color:var(--bg);}
-.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:24px;}
 .live-card{display:block;background:var(--card);border:1px solid rgba(0,201,255,0.12);text-decoration:none;color:inherit;overflow:hidden;transition:border-color .3s,transform .3s;}
 .live-card:hover{border-color:var(--cyan);transform:translateY(-4px);}
 .live-frame{overflow:hidden;background:#0b1424;}

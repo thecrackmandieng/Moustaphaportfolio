@@ -111,11 +111,16 @@ export const EXPERIENCES: readonly Experience[] = [
         techs: []
       },
       {
-        icon: '🔳',
+        icon: '💳',
         name: 'Negus',
-        summary: 'Gestion de cartes et de QR codes',
-        bullets: ['Création, attribution et lecture de cartes et de QR codes depuis le mobile'],
-        techs: []
+        summary: 'Carte de visite digitale NFC & QR code',
+        bullets: [
+          'Carte de visite digitale partagée par NFC ou QR code',
+          'Gestion des stocks, ventes, clients et finances du commerce sur une seule plateforme'
+        ],
+        techs: [],
+        url: 'https://neguscard.sentech.pro/#/public/login',
+        image: 'assets/negus.webp'
       },
       {
         icon: '🛍️',
