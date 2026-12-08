@@ -23,7 +23,7 @@
       <div class="hero-tag">// Développeur Full Stack · Mobile · IIOT</div>
       <h1 class="hero-name glitch" data-text="MOUSTAPHA DIENG">MOUSTAPHA <span class="accent">DIENG</span></h1>
       <p class="hero-title">
-        Je conçois des <strong style="color:var(--white)">applications mobiles</strong> et des <strong style="color:var(--white)">solutions IoT</strong> qui tournent dans le monde réel — des stations-service intelligentes aux plateformes hospitalières sécurisées.
+        Développeur mobile chez <strong>JANT TECH</strong>, je conçois et publie sur les stores des <strong>applications mobiles</strong>, et je développe des <strong>applications web</strong> et des <strong>solutions IoT</strong> qui tournent dans le monde réel — du covoiturage aux plateformes hospitalières sécurisées.
       </p>
       <div class="hero-btns">
         <a href="#projects" class="btn-primary">Voir mes projets</a>
@@ -40,7 +40,7 @@
         <div class="hero-photo-corner bl"></div>
         <div class="hero-photo-corner br"></div>
         <img src="assets/md.png" alt="Moustapha Dieng"/>
-        <div class="hero-badge">Disponible<br>pour missions</div>
+        <div class="hero-badge">En poste<br>JANT TECH</div>
       </div>
     </div>
   </div>
@@ -73,7 +73,7 @@
     <h2 class="section-title">Qui suis-<span>je</span> ?</h2>
     <div class="about-grid">
       <div class="about-text" appReveal>
-        <p>Je suis <strong>Moustapha Dieng</strong>, développeur Full Stack &amp; Mobile basé à <strong>Dakar, Sénégal</strong>. Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui fonctionnent sur le terrain — pas seulement en démo.</p>
+        <p>Je suis <strong>Moustapha Dieng</strong>, développeur Full Stack &amp; Mobile basé à <strong>Dakar, Sénégal</strong>. Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui fonctionnent sur le terrain — pas seulement en démo. Depuis 2025, je développe chez <strong>JANT TECH</strong> des applications mobiles publiées sur les stores : covoiturage, gestion de boutiques, cartes et QR codes, santé.</p>
         <p>Formé à <strong>Simplon Sénégal</strong> en développement Fullstack, IIOT et automates industriels Siemens S7-1200, j'ai développé une plateforme médicale utilisée par des <strong>centres hospitaliers et structures militaires</strong>, ainsi que des solutions IoT pour des environnements industriels.</p>
         <p>Mon approche : code propre, architecture solide, produits livrés. Je m'intéresse particulièrement aux défis technologiques dans les secteurs de <strong>l'énergie, la santé et l'industrie</strong>.</p>
         <div class="about-tags">
@@ -93,7 +93,7 @@
           <div class="info-row"><span class="info-key">Backend</span><span class="info-val">PHP · Node.js · Laravel</span></div>
           <div class="info-row"><span class="info-key">Bases de données</span><span class="info-val">MySQL · PostgreSQL · MongoDB</span></div>
           <div class="info-row"><span class="info-key">Formation</span><span class="info-val">Simplon Sénégal · Univ. Bambey</span></div>
-          <div class="info-row"><span class="info-key">Disponibilité</span><span class="info-val" style="color:var(--cyan)">● Disponible</span></div>
+          <div class="info-row"><span class="info-key">Poste actuel</span><span class="info-val info-current">● Développeur Mobile · JANT TECH</span></div>
         </div>
       </div>
     </div>
@@ -152,6 +152,9 @@
                     <span class="tech">{{ tech }}</span>
                   }
                 </div>
+                @if (project.url; as url) {
+                  <a class="proj-link" [href]="url" target="_blank" rel="noopener">Voir en ligne ↗</a>
+                }
               </div>
             }
           </div>
@@ -178,6 +181,9 @@
               <span class="proj-tech">{{ tech }}</span>
             }
           </div>
+          @if (project.url; as url) {
+            <a class="proj-link" [href]="url" target="_blank" rel="noopener">Voir en ligne ↗</a>
+          }
         </div>
       }
     </div>
@@ -213,7 +219,7 @@
     <h2 class="section-title">Travaillons <span>ensemble</span></h2>
     <div class="contact-grid">
       <div>
-        <div class="contact-text" appReveal><p>Vous avez un projet mobile, une solution IoT à développer, ou besoin d'un développeur Full Stack motivé ? Je suis disponible pour des missions, stages ou postes en CDI.</p></div>
+        <div class="contact-text" appReveal><p>Vous avez un projet mobile, une solution IoT à développer, ou besoin d'un développeur Full Stack motivé ? Je reste ouvert aux missions freelance et aux nouvelles opportunités.</p></div>
         <div class="contact-items">
           <a class="contact-item" [href]="contact.phoneHref" appReveal><div class="c-icon">📞</div><div><div class="c-label">Téléphone</div><div class="c-val">{{ contact.phone }}</div></div></a>
           <a class="contact-item" [href]="contact.emailHref" appReveal><div class="c-icon">✉</div><div><div class="c-label">Email</div><div class="c-val">{{ contact.email }}</div></div></a>

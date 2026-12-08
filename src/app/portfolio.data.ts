@@ -14,13 +14,14 @@ export interface ExperienceProject {
   readonly summary: string;
   readonly bullets: readonly string[];
   readonly techs: readonly string[];
+  readonly url?: string;
 }
 
 export interface Experience {
   readonly period: string;
   readonly company: string;
   readonly role: string;
-  readonly badges: readonly { readonly label: string; readonly kind: 'stage' | 'cdd' }[];
+  readonly badges: readonly { readonly label: string; readonly kind: 'stage' | 'cdd' | 'current' }[];
   readonly projects: readonly ExperienceProject[];
 }
 
@@ -30,6 +31,7 @@ export interface Project {
   readonly summary: string;
   readonly description: string;
   readonly techs: readonly string[];
+  readonly url?: string;
 }
 
 export interface Formation {
@@ -89,14 +91,35 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 
 export const EXPERIENCES: readonly Experience[] = [
   {
-    period: 'Stage 3 mois + CDD 1 an',
+    period: 'Depuis 2025',
     company: 'JANT TECH',
-    role: 'Développeur Full Stack / Mobile',
-    badges: [
-      { label: 'Stage', kind: 'stage' },
-      { label: 'CDD 1 an', kind: 'cdd' }
-    ],
+    role: 'Développeur Mobile',
+    badges: [{ label: 'En poste', kind: 'current' }],
     projects: [
+      {
+        icon: '🚘',
+        name: "Let's Go",
+        summary: 'Application mobile de covoiturage',
+        bullets: [
+          'Mise en relation conducteurs et passagers, sur le modèle de Yango',
+          'Application publiée sur les stores'
+        ],
+        techs: []
+      },
+      {
+        icon: '🔳',
+        name: 'Negus',
+        summary: 'Gestion de cartes et de QR codes',
+        bullets: ['Création, attribution et lecture de cartes et de QR codes depuis le mobile'],
+        techs: []
+      },
+      {
+        icon: '🛍️',
+        name: 'Jant Bi',
+        summary: 'Application mobile de gestion de boutiques',
+        bullets: ['Gestion des boutiques depuis le mobile'],
+        techs: []
+      },
       {
         icon: '🚗',
         name: 'AfricaRent',
@@ -146,14 +169,27 @@ export const EXPERIENCES: readonly Experience[] = [
         icon: '🍽️',
         name: 'YAKALMA',
         summary: 'Plateforme de restauration & livraison',
-        bullets: ["Développement d'une plateforme complète de restauration, livraison et commande en ligne"],
-        techs: ['Laravel', 'MySQL', 'API REST']
+        bullets: [
+          'Plateforme de livraison de repas au Sénégal reliant restaurants, clients et livreurs',
+          'Commande en ligne et livraison rapide — application en production'
+        ],
+        techs: ['Laravel', 'MySQL', 'API REST'],
+        url: 'https://yakalma.gandal.tech/'
       }
     ]
   }
 ];
 
 export const PROJECTS: readonly Project[] = [
+  {
+    icon: '🏠',
+    name: 'ImmoForge',
+    summary: 'Plateforme immobilière en ligne',
+    description:
+      'Plateforme immobilière au Sénégal : achat, location et publication de biens vérifiés (appartements, villas, terrains, bureaux) à Dakar, Saly, Thiès et Saint-Louis, avec un espace propriétaires et agences.',
+    techs: [],
+    url: 'https://immoforge.gandal.tech/public'
+  },
   {
     icon: '⛽',
     name: 'SmartFuel',

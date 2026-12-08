@@ -34,8 +34,9 @@ const frenchList = (items: readonly string[]): string =>
 
 const INTRO_TEXT =
   'Je suis Moustapha Dieng, développeur Full Stack et mobile basé à Dakar. ' +
-  "Formé à Simplon Sénégal et à l'Université de Bambey, " +
-  `j'ai travaillé chez ${frenchList(EXPERIENCES.map((xp) => xp.company))}. ` +
+  `${EXPERIENCES[0].role} chez ${EXPERIENCES[0].company} ${EXPERIENCES[0].period.toLowerCase()}, ` +
+  `j'ai aussi travaillé chez ${frenchList(EXPERIENCES.slice(1).map((xp) => xp.company))}. ` +
+  "Formé à Simplon Sénégal et à l'Université de Bambey, je publie des applications mobiles sur les stores. " +
   `Mon stack : ${frenchList(ALL_SKILLS.map((skill) => skill.name.replaceAll(' / ', ', ')))}. ` +
   `J'ai réalisé ${frenchList(ALL_PROJECTS.map((project) => `${project.name}, ${project.summary.replaceAll('&', 'et')}`))}. ` +
   `Vous pouvez me contacter au ${CONTACT.phone} ou par email à ${CONTACT.email}.`;

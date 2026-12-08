@@ -108,7 +108,11 @@ section{padding:100px 60px;}
 .tl-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
 .tl-badge{padding:4px 12px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
 .tl-badge.stage{background:rgba(0,201,255,0.15);color:var(--cyan);border:1px solid rgba(0,201,255,0.3);}
-.tl-badge.cdd{background:var(--cyan);color:var(--bg);}
+.tl-badge.cdd,.tl-badge.current{background:var(--cyan);color:var(--bg);}
+.proj-link{display:inline-block;margin-top:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);text-decoration:none;}
+.proj-link:hover{text-decoration:underline;}
+.hero-title strong{color:var(--white);}
+.info-current{color:var(--cyan);}
 .tl-projects{display:flex;flex-direction:column;gap:14px;}
 .tl-project{background:var(--card);border-left:3px solid var(--cyan);padding:16px 20px;border-radius:0 4px 4px 0;}
 .tl-pname{font-size:14px;font-weight:700;color:var(--white);margin-bottom:8px;}
