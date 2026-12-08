@@ -1,3 +1,5 @@
+<div class="scroll-progress" aria-hidden="true"></div>
+
 <!-- NAV -->
 <header class="nav">
   <div class="container nav-inner">
@@ -23,29 +25,42 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+    </div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="pill-dot"></span>{{ current.role }} · {{ current.company }}</span>
-        <h1>Je conçois des applications <span class="accent">mobiles &amp; web</span> utilisées au quotidien.</h1>
-        <p class="lead">
+        <span class="pill enter" style="--d: 0"><span class="pill-dot"></span>{{ current.role }} · {{ current.company }}</span>
+        <h1 class="enter" style="--d: 1">
+          Je conçois des applications
+          <span class="rotator" aria-label="mobiles, web et métier">
+            <span class="rotator-track" aria-hidden="true">
+              <span>mobiles</span><span>web</span><span>métier</span><span>mobiles</span>
+            </span>
+          </span>
+          utilisées au quotidien.
+        </h1>
+        <p class="lead enter" style="--d: 2">
           Moustapha Dieng, développeur Full Stack &amp; Mobile basé à Dakar. De l'idée jusqu'à la publication sur
           l'App Store et Google Play : covoiturage, santé, commerce, livraison, immobilier.
         </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#apps">Voir mes applications</a>
+        <div class="hero-ctas enter" style="--d: 3">
+          <a class="btn btn-primary btn-shine" href="#apps">Voir mes applications <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" [href]="contact.emailHref">Me contacter</a>
         </div>
         @if (speechSupported) {
-          <button class="audio-btn" type="button" [class.playing]="speaking()" (click)="toggleIntro()">
+          <button class="audio-btn enter" style="--d: 4" type="button" [class.playing]="speaking()" (click)="toggleIntro()">
             <span class="audio-icon"><i></i><i></i><i></i></span>
             {{ audioLabel() }}
           </button>
         }
       </div>
 
-      <div class="hero-visual">
-        <div class="portrait">
-          <img src="assets/md.webp" alt="Moustapha Dieng" width="509" height="612" />
+      <div class="hero-visual enter" style="--d: 2">
+        <div class="portrait-ring">
+          <div class="portrait">
+            <img src="assets/md.webp" alt="Moustapha Dieng" width="509" height="612" />
+          </div>
         </div>
         <div class="float-card float-top">
           <strong>{{ storeAppsCount }} apps</strong>
@@ -59,12 +74,24 @@
     </div>
   </section>
 
+  <!-- STACK -->
+  <div class="marquee" aria-label="Technologies">
+    <div class="marquee-track">
+      @for (skill of skills; track skill) {
+        <span class="marquee-item">{{ skill }}</span>
+      }
+      @for (skill of skills; track skill) {
+        <span class="marquee-item" aria-hidden="true">{{ skill }}</span>
+      }
+    </div>
+  </div>
+
   <!-- STATS -->
   <section class="stats">
     <div class="container">
       <div class="stats-grid">
         @for (stat of stats; track stat.label) {
-          <div class="stat" appReveal>
+          <div class="stat" appReveal [style.--i]="$index">
             <div class="stat-value" [appCountUp]="stat.value"></div>
             <div class="stat-label">{{ stat.label }}</div>
           </div>
@@ -78,12 +105,12 @@
     <div class="container">
       <div class="section-head" appReveal>
         <span class="eyebrow">Applications</span>
-        <h2>Des produits en production</h2>
+        <h2>Des produits <span class="accent">en production</span></h2>
         <p>Applications web en ligne et applications mobiles publiées. Cliquez sur une carte pour ouvrir le site.</p>
       </div>
       <div class="apps-grid">
         @for (app of liveApps; track app.name) {
-          <a class="app-card" [href]="app.url" target="_blank" rel="noopener" appReveal>
+          <a class="app-card" [href]="app.url" target="_blank" rel="noopener" appReveal appSpotlight [style.--i]="$index">
             <div class="app-shot">
               <img [src]="app.image" [alt]="app.name" width="1400" height="700" loading="lazy" />
             </div>
@@ -120,11 +147,11 @@
     <div class="container">
       <div class="section-head" appReveal>
         <span class="eyebrow">Parcours</span>
-        <h2>Expérience professionnelle</h2>
+        <h2>Expérience <span class="accent">professionnelle</span></h2>
       </div>
       <div class="timeline">
         @for (xp of experiences; track xp.company) {
-          <article class="xp" appReveal>
+          <article class="xp" appReveal appSpotlight>
             <div class="xp-side">
               <span class="xp-period">{{ xp.period }}</span>
               <h3>{{ xp.company }}</h3>
@@ -171,11 +198,11 @@
     <div class="container">
       <div class="section-head" appReveal>
         <span class="eyebrow">Compétences</span>
-        <h2>Mon stack technique</h2>
+        <h2>Mon stack <span class="accent">technique</span></h2>
       </div>
       <div class="skills-grid">
         @for (group of skillGroups; track group.title) {
-          <div class="skill-card" appReveal>
+          <div class="skill-card" appReveal appSpotlight [style.--i]="$index">
             <h3>{{ group.title }}</h3>
             <div class="chips">
               @for (skill of group.skills; track skill) {
@@ -193,12 +220,12 @@
     <div class="container">
       <div class="section-head" appReveal>
         <span class="eyebrow">Projets</span>
-        <h2>Autres réalisations</h2>
+        <h2>Autres <span class="accent">réalisations</span></h2>
         <p>IoT, industrie, finance et éducation.</p>
       </div>
       <div class="projects-grid">
         @for (project of otherProjects; track project.name) {
-          <article class="project-card" appReveal>
+          <article class="project-card" appReveal appSpotlight [style.--i]="$index">
             <span class="project-icon">{{ project.icon }}</span>
             <h3>{{ project.name }}</h3>
             <p>{{ project.description }}</p>
@@ -218,7 +245,7 @@
     <div class="container about-grid">
       <div appReveal>
         <span class="eyebrow">À propos</span>
-        <h2>Du terrain, pas seulement des démos</h2>
+        <h2>Du terrain, pas seulement <span class="accent">des démos</span></h2>
         <p class="about-text">
           Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui
           fonctionnent sur le terrain. Depuis 2025, je développe chez <strong>JANT TECH</strong> des applications
@@ -230,7 +257,7 @@
           produits livrés.
         </p>
       </div>
-      <div class="formation-card" appReveal>
+      <div class="formation-card" appReveal appSpotlight>
         <h3>Formation</h3>
         @for (formation of formations; track formation.school) {
           <div class="formation">
@@ -247,6 +274,7 @@
   <section class="contact" id="contact">
     <div class="container">
       <div class="contact-card" appReveal>
+        <div class="contact-glow" aria-hidden="true"></div>
         <span class="eyebrow eyebrow-light">Contact</span>
         <h2>Un projet d'application ? Parlons-en.</h2>
         <p>Je reste ouvert aux missions freelance et aux nouvelles opportunités.</p>
