@@ -105,10 +105,13 @@ export const EXPERIENCES: readonly Experience[] = [
         name: "Let's Go",
         summary: 'Application mobile de covoiturage',
         bullets: [
-          'Mise en relation conducteurs et passagers, sur le modèle de Yango',
+          'Met en relation chauffeurs et passagers partout à Dakar, sur le modèle de Yango',
+          'Réservation d’un trajet en quelques secondes, espace chauffeurs et offre Pro Mobility',
           'Application publiée sur les stores'
         ],
-        techs: []
+        techs: [],
+        url: 'https://letsgomobility.sn/',
+        image: 'assets/letsgo.webp'
       },
       {
         icon: '💳',
