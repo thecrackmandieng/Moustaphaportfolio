@@ -15,6 +15,8 @@ export interface ExperienceProject {
   readonly bullets: readonly string[];
   readonly techs: readonly string[];
   readonly url?: string;
+  /** Capture d'écran affichée dans la section « En ligne » */
+  readonly image?: string;
 }
 
 export interface Experience {
@@ -32,6 +34,8 @@ export interface Project {
   readonly description: string;
   readonly techs: readonly string[];
   readonly url?: string;
+  /** Capture d'écran affichée dans la section « En ligne » */
+  readonly image?: string;
 }
 
 export interface Formation {
@@ -117,8 +121,13 @@ export const EXPERIENCES: readonly Experience[] = [
         icon: '🛍️',
         name: 'Jant Bi',
         summary: 'Application mobile de gestion de boutiques',
-        bullets: ['Gestion des boutiques depuis le mobile'],
-        techs: []
+        bullets: [
+          'Gestion des boutiques depuis le mobile et le web',
+          'Application en production, installable sur ordinateur et téléphone'
+        ],
+        techs: [],
+        url: 'https://bi.jant.tech/#/public',
+        image: 'assets/jant-bi.webp'
       },
       {
         icon: '🚗',
@@ -174,7 +183,8 @@ export const EXPERIENCES: readonly Experience[] = [
           'Commande en ligne et livraison rapide — application en production'
         ],
         techs: ['Laravel', 'MySQL', 'API REST'],
-        url: 'https://yakalma.gandal.tech/'
+        url: 'https://yakalma.gandal.tech/public',
+        image: 'assets/yakalma.webp'
       }
     ]
   }
@@ -188,7 +198,8 @@ export const PROJECTS: readonly Project[] = [
     description:
       'Plateforme immobilière au Sénégal : achat, location et publication de biens vérifiés (appartements, villas, terrains, bureaux) à Dakar, Saly, Thiès et Saint-Louis, avec un espace propriétaires et agences.',
     techs: [],
-    url: 'https://immoforge.gandal.tech/public'
+    url: 'https://immoforge.gandal.tech/public',
+    image: 'assets/immoforge.webp'
   },
   {
     icon: '⛽',
