@@ -12,6 +12,7 @@
     <a href="#about">À propos</a>
     <a href="#skills">Compétences</a>
     <a href="#experience">Expériences</a>
+    <a href="#live">En ligne</a>
     <a href="#projects">Projets</a>
     <a href="#formation">Formation</a>
     <a href="#contact">Contact</a>
@@ -168,10 +169,33 @@
   </div>
 </section>
 
+<!-- LIVE APPS -->
+<section id="live">
+  <div class="section-inner">
+    <div class="section-label">// 04 — En ligne</div>
+    <h2 class="section-title">Applications <span>en production</span></h2>
+    <div class="live-grid">
+      @for (app of liveApps; track app.name) {
+        <a class="live-card" [href]="app.url" target="_blank" rel="noopener" appReveal>
+          <div class="live-frame">
+            <div class="live-bar"><i></i><i></i><i></i><span>{{ app.url }}</span></div>
+            <img [src]="app.image" [alt]="app.name" width="1400" height="700" loading="lazy" />
+          </div>
+          <div class="live-body">
+            <div class="live-name">{{ app.icon }} {{ app.name }}</div>
+            <div class="live-summary">{{ app.summary }}</div>
+            <span class="live-open">Ouvrir le site ↗</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-inner">
-    <div class="section-label">// 04 — Projets</div>
+    <div class="section-label">// 05 — Projets</div>
     <h2 class="section-title">Ce que j'ai <span>construit</span></h2>
     <div class="projects-grid">
       @for (project of projects; track project.name) {
@@ -197,7 +221,7 @@
 <!-- FORMATION -->
 <section id="formation">
   <div class="section-inner">
-    <div class="section-label">// 05 — Formation</div>
+    <div class="section-label">// 06 — Formation</div>
     <h2 class="section-title">Mon <span>parcours</span> académique</h2>
     <div class="formation-grid">
       @for (formation of formations; track formation.school) {
@@ -219,7 +243,7 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
-    <div class="section-label">// 06 — Contact</div>
+    <div class="section-label">// 07 — Contact</div>
     <h2 class="section-title">Travaillons <span>ensemble</span></h2>
     <div class="contact-grid">
       <div>

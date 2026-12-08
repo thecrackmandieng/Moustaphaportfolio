@@ -52,6 +52,7 @@ export class AppComponent {
   readonly skillGroups = SKILL_GROUPS;
   readonly experiences = EXPERIENCES;
   readonly projects = PROJECTS;
+  readonly liveApps = ALL_PROJECTS.filter((project) => project.image);
   readonly formations = FORMATIONS;
   readonly year = new Date().getFullYear();
   readonly stats = [
