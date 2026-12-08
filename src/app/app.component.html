@@ -1,6 +1,5 @@
-
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor" #cursor></div>
+<div class="cursor-ring" #cursorRing></div>
 
 <!-- NAV -->
 <nav>
@@ -29,7 +28,9 @@
       <div class="hero-btns">
         <a href="#projects" class="btn-primary">Voir mes projets</a>
         <a href="#contact" class="btn-outline">Me contacter</a>
-        <button class="btn-outline btn-audio" type="button" id="audioBtn">Activer audio</button>
+        @if (speechSupported && !audioPlayed()) {
+          <button class="btn-outline btn-audio" type="button" (click)="speakIntro()">Activer audio</button>
+        }
       </div>
     </div>
     <div class="hero-photo-wrap">
@@ -52,23 +53,13 @@
 <!-- STATS -->
 <div class="stats-bar">
   <div class="stats-inner">
-    <div class="stat-item reveal">
-      <div class="stat-num" data-count="5">0</div>
-      <div class="stat-label">Projets majeurs</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num" data-count="3">0</div>
-      <div class="stat-label">Stages &amp; CDD</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num" data-count="10">0</div>
-      <div class="stat-label">Technologies</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num" data-count="2">0</div>
-      <div class="stat-label">Années d'XP</div>
-    </div>
-    <div class="stat-item reveal">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-item" appReveal>
+        <div class="stat-num" [appCountUp]="stat.value"></div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    }
+    <div class="stat-item" appReveal>
       <div class="stat-num">∞</div>
       <div class="stat-label">Passion</div>
     </div>
@@ -81,7 +72,7 @@
     <div class="section-label">// 01 — À propos</div>
     <h2 class="section-title">Qui suis-<span>je</span> ?</h2>
     <div class="about-grid">
-      <div class="about-text reveal">
+      <div class="about-text" appReveal>
         <p>Je suis <strong>Moustapha Dieng</strong>, développeur Full Stack &amp; Mobile basé à <strong>Dakar, Sénégal</strong>. Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui fonctionnent sur le terrain — pas seulement en démo.</p>
         <p>Formé à <strong>Simplon Sénégal</strong> en développement Fullstack, IIOT et automates industriels Siemens S7-1200, j'ai développé une plateforme médicale utilisée par des <strong>centres hospitaliers et structures militaires</strong>, ainsi que des solutions IoT pour des environnements industriels.</p>
         <p>Mon approche : code propre, architecture solide, produits livrés. Je m'intéresse particulièrement aux défis technologiques dans les secteurs de <strong>l'énergie, la santé et l'industrie</strong>.</p>
@@ -93,11 +84,11 @@
           <span class="about-tag">Automates Siemens</span>
         </div>
       </div>
-      <div class="reveal">
+      <div appReveal>
         <div class="about-info">
           <div class="info-row"><span class="info-key">Localisation</span><span class="info-val">Dakar, Sénégal</span></div>
-          <div class="info-row"><span class="info-key">Téléphone</span><span class="info-val">77 085 93 47</span></div>
-          <div class="info-row"><span class="info-key">Email</span><span class="info-val">Moustaphadieng0405&#64;gmail.com</span></div>
+          <div class="info-row"><span class="info-key">Téléphone</span><span class="info-val">{{ contact.phone }}</span></div>
+          <div class="info-row"><span class="info-key">Email</span><span class="info-val">{{ contact.email }}</span></div>
           <div class="info-row"><span class="info-key">Spécialité mobile</span><span class="info-val">Ionic + Angular</span></div>
           <div class="info-row"><span class="info-key">Backend</span><span class="info-val">PHP · Node.js · Laravel</span></div>
           <div class="info-row"><span class="info-key">Bases de données</span><span class="info-val">MySQL · PostgreSQL · MongoDB</span></div>
@@ -115,32 +106,17 @@
     <div class="section-label">// 02 — Compétences</div>
     <h2 class="section-title">Mon <span>stack</span> technique</h2>
     <div class="skills-grid">
-      <div class="skill-group reveal">
-        <h3>Frontend &amp; Mobile</h3>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Ionic / Angular</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-bar" data-width="92"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">React</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-bar" data-width="80"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Flutter</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-bar" data-width="72"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">HTML / CSS / JS</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-bar" data-width="90"></div></div></div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Backend &amp; API</h3>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">PHP / Laravel</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-bar" data-width="88"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Node.js</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-bar" data-width="86"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Spring Boot</span><span class="skill-pct">68%</span></div><div class="skill-track"><div class="skill-bar" data-width="68"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-bar" data-width="70"></div></div></div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Bases de données</h3>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">MySQL</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-bar" data-width="88"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">PostgreSQL</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-bar" data-width="82"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">MongoDB</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-bar" data-width="82"></div></div></div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>IoT / IIOT &amp; Industrie</h3>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">IoT / IIOT</span><span class="skill-pct">78%</span></div><div class="skill-track"><div class="skill-bar" data-width="78"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Automates Siemens S7-1200</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-bar" data-width="72"></div></div></div>
-        <div class="skill-item"><div class="skill-row"><span class="skill-name">Capteurs &amp; temps réel</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-bar" data-width="75"></div></div></div>
-      </div>
+      @for (group of skillGroups; track group.title) {
+        <div class="skill-group" appReveal>
+          <h3>{{ group.title }}</h3>
+          @for (skill of group.skills; track skill.name) {
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">{{ skill.name }}</span><span class="skill-pct">{{ skill.level }}%</span></div>
+              <div class="skill-track"><div class="skill-bar" [style.--level]="skill.level"></div></div>
+            </div>
+          }
+        </div>
+      }
     </div>
   </div>
 </section>
@@ -151,69 +127,36 @@
     <div class="section-label">// 03 — Expériences</div>
     <h2 class="section-title">Parcours <span>professionnel</span></h2>
     <div class="timeline">
-
-      <div class="tl-item reveal">
-        <div class="tl-dot"></div>
-        <div class="tl-meta">Stage 3 mois + CDD 1 an</div>
-        <div class="tl-company">JANT TECH</div>
-        <div class="tl-role">Développeur Full Stack / Mobile</div>
-        <div class="tl-badges"><span class="tl-badge stage">Stage</span><span class="tl-badge cdd">CDD 1 an</span></div>
-        <div class="tl-projects">
-          <div class="tl-project">
-            <div class="tl-pname">🚗 AfricaRent — Application mobile de location de voitures</div>
-            <ul class="tl-bullets">
-              <li>Conception et développement d'une application mobile complète avec Ionic</li>
-              <li>Réservation en ligne, gestion des disponibilités, suivi des locations</li>
-              <li>Interface utilisateur mobile moderne et responsive</li>
-            </ul>
-            <div class="tl-techs"><span class="tech">Ionic</span><span class="tech">PHP</span><span class="tech">API REST</span><span class="tech">MySQL</span></div>
+      @for (xp of experiences; track xp.company) {
+        <div class="tl-item" appReveal>
+          <div class="tl-dot"></div>
+          <div class="tl-meta">{{ xp.period }}</div>
+          <div class="tl-company">{{ xp.company }}</div>
+          <div class="tl-role">{{ xp.role }}</div>
+          <div class="tl-badges">
+            @for (badge of xp.badges; track badge.label) {
+              <span class="tl-badge" [class]="badge.kind">{{ badge.label }}</span>
+            }
           </div>
-          <div class="tl-project">
-            <div class="tl-pname">🏥 Plateforme Médicale — Mobile &amp; Web (Hôpitaux &amp; Militaire)</div>
-            <ul class="tl-bullets">
-              <li>Solution déployée dans plusieurs <strong style="color:var(--white)">centres hospitaliers et structures militaires</strong></li>
-              <li>Gestion des patients, dossiers médicaux, accès sécurisé multi-structures</li>
-              <li>Centralisation et protection des données médicales critiques</li>
-            </ul>
-            <div class="tl-techs"><span class="tech">Ionic</span><span class="tech">PHP</span><span class="tech">API REST</span><span class="tech">MySQL</span><span class="tech">PostgreSQL</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-dot"></div>
-        <div class="tl-meta">Stage · Avr. 2025 – Août 2025</div>
-        <div class="tl-company">Akila Intelligence</div>
-        <div class="tl-role">Développeur Full Stack</div>
-        <div class="tl-badges"><span class="tl-badge stage">Stage</span></div>
-        <div class="tl-projects">
-          <div class="tl-project">
-            <div class="tl-pname">🚗 Akila Drive — Plateforme de location de voiture</div>
-            <ul class="tl-bullets">
-              <li>Développement d'une solution complète de gestion de flotte et réservations</li>
-            </ul>
-            <div class="tl-techs"><span class="tech">Angular</span><span class="tech">Node.js</span><span class="tech">MongoDB</span></div>
+          <div class="tl-projects">
+            @for (project of xp.projects; track project.name) {
+              <div class="tl-project">
+                <div class="tl-pname">{{ project.icon }} {{ project.name }} — {{ project.summary }}</div>
+                <ul class="tl-bullets">
+                  @for (bullet of project.bullets; track bullet) {
+                    <li>{{ bullet }}</li>
+                  }
+                </ul>
+                <div class="tl-techs">
+                  @for (tech of project.techs; track tech) {
+                    <span class="tech">{{ tech }}</span>
+                  }
+                </div>
+              </div>
+            }
           </div>
         </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-dot"></div>
-        <div class="tl-meta">Stage en ligne · Jan. 2025 – Août 2025</div>
-        <div class="tl-company">GANDAL IT</div>
-        <div class="tl-role">Développeur Full Stack</div>
-        <div class="tl-badges"><span class="tl-badge stage">Stage en ligne</span></div>
-        <div class="tl-projects">
-          <div class="tl-project">
-            <div class="tl-pname">🍽️ YAKALMA — Plateforme de restauration &amp; livraison</div>
-            <ul class="tl-bullets">
-              <li>Développement d'une plateforme complète de restauration, livraison et commande en ligne</li>
-            </ul>
-            <div class="tl-techs"><span class="tech">Laravel</span><span class="tech">MySQL</span><span class="tech">API REST</span></div>
-          </div>
-        </div>
-      </div>
-
+      }
     </div>
   </div>
 </section>
@@ -224,55 +167,19 @@
     <div class="section-label">// 04 — Projets</div>
     <h2 class="section-title">Ce que j'ai <span>construit</span></h2>
     <div class="projects-grid">
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">⛽</div>
-        <div class="proj-name">SMARTFUEL</div>
-        <div class="proj-desc">Système intelligent pour stations-service : attribution de cartes carburant, contrôle des réservoirs en temps réel, achat de carburant via carte sans personnel.</div>
-        <div class="proj-techs"><span class="proj-tech">Node.js</span><span class="proj-tech">React</span><span class="proj-tech">MongoDB</span></div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">🌿</div>
-        <div class="proj-name">Arrosage Automatique</div>
-        <div class="proj-desc">Système IoT d'arrosage intelligent : capteurs d'humidité du sol, déclenchement automatique des vannes, monitoring temps réel via dashboard web.</div>
-        <div class="proj-techs"><span class="proj-tech">IoT</span><span class="proj-tech">Node.js</span><span class="proj-tech">Angular</span><span class="proj-tech">IIOT</span></div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">🌡️</div>
-        <div class="proj-name">Yakar — IoT Climatique</div>
-        <div class="proj-desc">Solution IoT pour surveiller et contrôler en temps réel la température et l'humidité des magasins, avec automatisation des ventilateurs.</div>
-        <div class="proj-techs"><span class="proj-tech">Angular</span><span class="proj-tech">Node.js</span><span class="proj-tech">MongoDB</span><span class="proj-tech">Laravel</span></div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">🪪</div>
-        <div class="proj-name">SuniuPointage</div>
-        <div class="proj-desc">Système de pointage avec cartes RFID pour la gestion des employés : congés, retards, absences. Interface Angular et backend Laravel.</div>
-        <div class="proj-techs"><span class="proj-tech">Angular</span><span class="proj-tech">Node.js</span><span class="proj-tech">Laravel</span><span class="proj-tech">MongoDB</span></div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">🏦</div>
-        <div class="proj-name">MiniBank</div>
-        <div class="proj-desc">Plateforme bancaire numérique complète : dépôts, retraits, transferts, gestion des frais et administration des utilisateurs (ajout, blocage, déblocage).</div>
-        <div class="proj-techs"><span class="proj-tech">Laravel</span><span class="proj-tech">MySQL</span><span class="proj-tech">PostgreSQL</span></div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-corner"></div>
-        <div class="proj-icon">🏫</div>
-        <div class="proj-name">Gestion d'École</div>
-        <div class="proj-desc">Système de gestion scolaire : emploi du temps, présences/absences des élèves et professeurs, automatisation du calcul des salaires.</div>
-        <div class="proj-techs"><span class="proj-tech">PHP</span><span class="proj-tech">MySQL</span></div>
-      </div>
-
+      @for (project of projects; track project.name) {
+        <div class="proj-card" appReveal>
+          <div class="proj-corner"></div>
+          <div class="proj-icon">{{ project.icon }}</div>
+          <div class="proj-name">{{ project.name }}</div>
+          <div class="proj-desc">{{ project.description }}</div>
+          <div class="proj-techs">
+            @for (tech of project.techs; track tech) {
+              <span class="proj-tech">{{ tech }}</span>
+            }
+          </div>
+        </div>
+      }
     </div>
   </div>
 </section>
@@ -283,31 +190,18 @@
     <div class="section-label">// 05 — Formation</div>
     <h2 class="section-title">Mon <span>parcours</span> académique</h2>
     <div class="formation-grid">
-      <div class="form-card featured reveal" style="grid-column:1/-1">
-        <div class="form-period">Juil. 2024 – Fév. 2025</div>
-        <div class="form-school">Simplon Sénégal</div>
-        <div class="form-degree">Formation intensive en développement Fullstack, IIOT et automates programmables Siemens S7-1200. Collecte de données via capteurs, architectures industrielles connectées, APIs temps réel.</div>
-        <div class="form-tags">
-          <span class="form-tag">Fullstack Web</span>
-          <span class="form-tag">IIOT</span>
-          <span class="form-tag">Siemens S7-1200</span>
-          <span class="form-tag">Capteurs IoT</span>
-          <span class="form-tag">Temps réel</span>
-          <span class="form-tag">APIs industrielles</span>
+      @for (formation of formations; track formation.school) {
+        <div class="form-card" [class.featured]="formation.featured" appReveal>
+          <div class="form-period">{{ formation.period }}</div>
+          <div class="form-school">{{ formation.school }}</div>
+          <div class="form-degree">{{ formation.degree }}</div>
+          <div class="form-tags">
+            @for (tag of formation.tags; track tag) {
+              <span class="form-tag">{{ tag }}</span>
+            }
+          </div>
         </div>
-      </div>
-      <div class="form-card reveal">
-        <div class="form-period">2019 – 2023</div>
-        <div class="form-school">Université Alioune Diop — Bambey</div>
-        <div class="form-degree">Licence en développement et administration d'applications web (L1 → L3 en cours)</div>
-        <div class="form-tags"><span class="form-tag">Web</span><span class="form-tag">Administration</span><span class="form-tag">Programmation</span></div>
-      </div>
-      <div class="form-card reveal">
-        <div class="form-period">2018 – 2019</div>
-        <div class="form-school">Lycée Valdiodio Ndiaye</div>
-        <div class="form-degree">Baccalauréat série scientifique S2 — Mathématiques &amp; Sciences Physiques</div>
-        <div class="form-tags"><span class="form-tag">Mathématiques</span><span class="form-tag">Sciences</span></div>
-      </div>
+      }
     </div>
   </div>
 </section>
@@ -319,18 +213,17 @@
     <h2 class="section-title">Travaillons <span>ensemble</span></h2>
     <div class="contact-grid">
       <div>
-        <div class="contact-text reveal"><p>Vous avez un projet mobile, une solution IoT à développer, ou besoin d'un développeur Full Stack motivé ? Je suis disponible pour des missions, stages ou postes en CDI.</p></div>
+        <div class="contact-text" appReveal><p>Vous avez un projet mobile, une solution IoT à développer, ou besoin d'un développeur Full Stack motivé ? Je suis disponible pour des missions, stages ou postes en CDI.</p></div>
         <div class="contact-items">
-          <div class="contact-item reveal"><div class="c-icon">📞</div><div><div class="c-label">Téléphone</div><div class="c-val">77 085 93 47</div></div></div>
-          <div class="contact-item reveal"><div class="c-icon">✉</div><div><div class="c-label">Email</div><div class="c-val">Moustaphadieng0405&#64;gmail.com</div></div></div>
-          <div class="contact-item reveal"><div class="c-icon">📍</div><div><div class="c-label">Localisation</div><div class="c-val">Dakar Parcelle Assénie, Rue 26</div></div></div>
-          <div class="contact-item reveal"><div class="c-icon">🔗</div><div><div class="c-label">LinkedIn</div><div class="c-val">Mon LinkedIn</div></div></div>
+          <a class="contact-item" [href]="contact.phoneHref" appReveal><div class="c-icon">📞</div><div><div class="c-label">Téléphone</div><div class="c-val">{{ contact.phone }}</div></div></a>
+          <a class="contact-item" [href]="contact.emailHref" appReveal><div class="c-icon">✉</div><div><div class="c-label">Email</div><div class="c-val">{{ contact.email }}</div></div></a>
+          <div class="contact-item" appReveal><div class="c-icon">📍</div><div><div class="c-label">Localisation</div><div class="c-val">{{ contact.address }}</div></div></div>
         </div>
       </div>
-      <div class="contact-cta reveal">
+      <div class="contact-cta" appReveal>
         <h3>Prêt à démarrer ?</h3>
         <p>Que ce soit pour un projet de quelques semaines ou une mission longue durée, discutons de la façon dont je peux apporter de la valeur à votre équipe.</p>
-        <a href="mailto:Moustaphadieng0405@gmail.com" class="btn-primary">Envoyer un message</a>
+        <a [href]="contact.emailHref" class="btn-primary">Envoyer un message</a>
       </div>
     </div>
   </div>
@@ -339,5 +232,5 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo"><span>MD</span> · Moustapha Dieng</div>
-  <div class="footer-credit">Développeur Full Stack · Mobile · IIOT — Dakar, Sénégal © 2025</div>
+  <div class="footer-credit">Développeur Full Stack · Mobile · IIOT — Dakar, Sénégal © {{ year }}</div>
 </footer>
