@@ -1,270 +1,268 @@
-<div class="cursor" #cursor></div>
-<div class="cursor-ring" #cursorRing></div>
-
 <!-- NAV -->
-<nav>
-  <div class="nav-logo"><span>MD</span> · Portfolio</div>
-  <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links"
-          [attr.aria-expanded]="menuOpen()" [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-links" id="nav-links" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
-    <a href="#about">À propos</a>
-    <a href="#skills">Compétences</a>
-    <a href="#experience">Expériences</a>
-    <a href="#live">En ligne</a>
-    <a href="#projects">Projets</a>
-    <a href="#formation">Formation</a>
-    <a href="#contact">Contact</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" (click)="menuOpen.set(false)">
+      <span class="brand-mark">MD</span>
+      <span class="brand-name">Moustapha Dieng</span>
+    </a>
+    <nav class="nav-links" id="nav-links" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
+      <a href="#apps">Applications</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#about">À propos</a>
+      <a class="btn btn-dark btn-sm" href="#contact">Me contacter</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links"
+            [attr.aria-expanded]="menuOpen()" [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-  <div class="hero-grid">
-    <div>
-      <div class="hero-tag">// Développeur Full Stack · Mobile · IIOT</div>
-      <h1 class="hero-name glitch" data-text="MOUSTAPHA DIENG">MOUSTAPHA <span class="accent">DIENG</span></h1>
-      <p class="hero-title">
-        Développeur mobile chez <strong>JANT TECH</strong>, je conçois et publie sur les stores des <strong>applications mobiles</strong>, et je développe des <strong>applications web</strong> et des <strong>solutions IoT</strong> qui tournent dans le monde réel — du covoiturage aux plateformes hospitalières sécurisées.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">Voir mes projets</a>
-        <a href="#contact" class="btn-outline">Me contacter</a>
-        @if (speechSupported && !audioPlayed()) {
-          <button class="btn-outline btn-audio" type="button" (click)="speakIntro()">Activer audio</button>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><span class="pill-dot"></span>{{ current.role }} · {{ current.company }}</span>
+        <h1>Je conçois des applications <span class="accent">mobiles &amp; web</span> utilisées au quotidien.</h1>
+        <p class="lead">
+          Moustapha Dieng, développeur Full Stack &amp; Mobile basé à Dakar. De l'idée jusqu'à la publication sur
+          l'App Store et Google Play : covoiturage, santé, commerce, livraison, immobilier.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#apps">Voir mes applications</a>
+          <a class="btn btn-ghost" [href]="contact.emailHref">Me contacter</a>
+        </div>
+        @if (speechSupported) {
+          <button class="audio-btn" type="button" [class.playing]="speaking()" (click)="toggleIntro()">
+            <span class="audio-icon"><i></i><i></i><i></i></span>
+            {{ audioLabel() }}
+          </button>
+        }
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait">
+          <img src="assets/md.webp" alt="Moustapha Dieng" width="509" height="612" />
+        </div>
+        <div class="float-card float-top">
+          <strong>{{ storeAppsCount }} apps</strong>
+          <span>sur App Store &amp; Google Play</span>
+        </div>
+        <div class="float-card float-bottom">
+          <span class="float-dot"></span>
+          <div><strong>Dakar, Sénégal</strong><span>Ionic · Angular · Node.js · Laravel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat" appReveal>
+            <div class="stat-value" [appCountUp]="stat.value"></div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
         }
       </div>
     </div>
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-frame">
-        <div class="hero-photo-corner tl"></div>
-        <div class="hero-photo-corner tr"></div>
-        <div class="hero-photo-corner bl"></div>
-        <div class="hero-photo-corner br"></div>
-        <img src="assets/md.png" alt="Moustapha Dieng"/>
-        <div class="hero-badge">En poste<br>JANT TECH</div>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
+  </section>
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    @for (stat of stats; track stat.label) {
-      <div class="stat-item" appReveal>
-        <div class="stat-num" [appCountUp]="stat.value"></div>
-        <div class="stat-label">{{ stat.label }}</div>
+  <!-- APPLICATIONS -->
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Applications</span>
+        <h2>Des produits en production</h2>
+        <p>Applications web en ligne et applications mobiles publiées. Cliquez sur une carte pour ouvrir le site.</p>
       </div>
-    }
-    <div class="stat-item" appReveal>
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Passion</div>
-    </div>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-label">// 01 — À propos</div>
-    <h2 class="section-title">Qui suis-<span>je</span> ?</h2>
-    <div class="about-grid">
-      <div class="about-text" appReveal>
-        <p>Je suis <strong>Moustapha Dieng</strong>, développeur Full Stack &amp; Mobile basé à <strong>Dakar, Sénégal</strong>. Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui fonctionnent sur le terrain — pas seulement en démo. Depuis 2025, je développe chez <strong>JANT TECH</strong> des applications mobiles publiées sur les stores : covoiturage, gestion de boutiques, cartes et QR codes, santé.</p>
-        <p>Formé à <strong>Simplon Sénégal</strong> en développement Fullstack, IIOT et automates industriels Siemens S7-1200, j'ai développé une plateforme médicale utilisée par des <strong>centres hospitaliers et structures militaires</strong>, ainsi que des solutions IoT pour des environnements industriels.</p>
-        <p>Mon approche : code propre, architecture solide, produits livrés. Je m'intéresse particulièrement aux défis technologiques dans les secteurs de <strong>l'énergie, la santé et l'industrie</strong>.</p>
-        <div class="about-tags">
-          <span class="about-tag">Mobile First</span>
-          <span class="about-tag">IoT &amp; IIOT</span>
-          <span class="about-tag">API REST</span>
-          <span class="about-tag">Bases de données</span>
-          <span class="about-tag">Automates Siemens</span>
-        </div>
-      </div>
-      <div appReveal>
-        <div class="about-info">
-          <div class="info-row"><span class="info-key">Localisation</span><span class="info-val">Dakar, Sénégal</span></div>
-          <div class="info-row"><span class="info-key">Téléphone</span><span class="info-val">{{ contact.phone }}</span></div>
-          <div class="info-row"><span class="info-key">Email</span><span class="info-val">{{ contact.email }}</span></div>
-          <div class="info-row"><span class="info-key">Spécialité mobile</span><span class="info-val">Ionic + Angular</span></div>
-          <div class="info-row"><span class="info-key">Backend</span><span class="info-val">PHP · Node.js · Laravel</span></div>
-          <div class="info-row"><span class="info-key">Bases de données</span><span class="info-val">MySQL · PostgreSQL · MongoDB</span></div>
-          <div class="info-row"><span class="info-key">Formation</span><span class="info-val">Simplon Sénégal · Univ. Bambey</span></div>
-          <div class="info-row"><span class="info-key">Poste actuel</span><span class="info-val info-current">● Développeur Mobile · JANT TECH</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-label">// 02 — Compétences</div>
-    <h2 class="section-title">Mon <span>stack</span> technique</h2>
-    <div class="skills-grid">
-      @for (group of skillGroups; track group.title) {
-        <div class="skill-group" appReveal>
-          <h3>{{ group.title }}</h3>
-          @for (skill of group.skills; track skill.name) {
-            <div class="skill-item">
-              <div class="skill-row"><span class="skill-name">{{ skill.name }}</span><span class="skill-pct">{{ skill.level }}%</span></div>
-              <div class="skill-track"><div class="skill-bar" [style.--level]="skill.level"></div></div>
+      <div class="apps-grid">
+        @for (app of liveApps; track app.name) {
+          <a class="app-card" [href]="app.url" target="_blank" rel="noopener" appReveal>
+            <div class="app-shot">
+              <img [src]="app.image" [alt]="app.name" width="1400" height="700" loading="lazy" />
             </div>
-          }
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-inner">
-    <div class="section-label">// 03 — Expériences</div>
-    <h2 class="section-title">Parcours <span>professionnel</span></h2>
-    <div class="timeline">
-      @for (xp of experiences; track xp.company) {
-        <div class="tl-item" appReveal>
-          <div class="tl-dot"></div>
-          <div class="tl-meta">{{ xp.period }}</div>
-          <div class="tl-company">{{ xp.company }}</div>
-          <div class="tl-role">{{ xp.role }}</div>
-          <div class="tl-badges">
-            @for (badge of xp.badges; track badge.label) {
-              <span class="tl-badge" [class]="badge.kind">{{ badge.label }}</span>
-            }
-          </div>
-          <div class="tl-projects">
-            @for (project of xp.projects; track project.name) {
-              <div class="tl-project">
-                <div class="tl-pname">{{ project.icon }} {{ project.name }} — {{ project.summary }}</div>
-                <ul class="tl-bullets">
-                  @for (bullet of project.bullets; track bullet) {
-                    <li>{{ bullet }}</li>
-                  }
-                </ul>
-                <div class="tl-techs">
-                  @for (tech of project.techs; track tech) {
-                    <span class="tech">{{ tech }}</span>
-                  }
+            <div class="app-body">
+              <div class="app-title">
+                <span class="app-icon">{{ app.icon }}</span>
+                <div>
+                  <h3>{{ app.name }}</h3>
+                  <p>{{ app.summary }}</p>
                 </div>
-                @if (project.url; as url) {
-                  <a class="proj-link" [href]="url" target="_blank" rel="noopener">Voir en ligne ↗</a>
+                <span class="app-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="app-badges">
+                <span class="badge badge-web">Web</span>
+                @switch (app.mobile) {
+                  @case ('stores') {
+                    <span class="badge badge-store">App Store</span>
+                    <span class="badge badge-store">Google Play</span>
+                  }
+                  @case ('in-progress') {
+                    <span class="badge badge-soon">App mobile en développement</span>
+                  }
                 }
               </div>
-            }
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- LIVE APPS -->
-<section id="live">
-  <div class="section-inner">
-    <div class="section-label">// 04 — En ligne</div>
-    <h2 class="section-title">Applications <span>en production</span></h2>
-    <div class="live-grid">
-      @for (app of liveApps; track app.name) {
-        <a class="live-card" [href]="app.url" target="_blank" rel="noopener" appReveal>
-          <div class="live-frame">
-            <div class="live-bar"><i></i><i></i><i></i><span>{{ app.url }}</span></div>
-            <img [src]="app.image" [alt]="app.name" width="1400" height="700" loading="lazy" />
-          </div>
-          <div class="live-body">
-            <div class="live-name">{{ app.icon }} {{ app.name }}</div>
-            <div class="live-summary">{{ app.summary }}</div>
-            <span class="live-open">Ouvrir le site ↗</span>
-          </div>
-        </a>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="section-label">// 05 — Projets</div>
-    <h2 class="section-title">Ce que j'ai <span>construit</span></h2>
-    <div class="projects-grid">
-      @for (project of projects; track project.name) {
-        <div class="proj-card" appReveal>
-          <div class="proj-corner"></div>
-          <div class="proj-icon">{{ project.icon }}</div>
-          <div class="proj-name">{{ project.name }}</div>
-          <div class="proj-desc">{{ project.description }}</div>
-          <div class="proj-techs">
-            @for (tech of project.techs; track tech) {
-              <span class="proj-tech">{{ tech }}</span>
-            }
-          </div>
-          @if (project.url; as url) {
-            <a class="proj-link" [href]="url" target="_blank" rel="noopener">Voir en ligne ↗</a>
-          }
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- FORMATION -->
-<section id="formation">
-  <div class="section-inner">
-    <div class="section-label">// 06 — Formation</div>
-    <h2 class="section-title">Mon <span>parcours</span> académique</h2>
-    <div class="formation-grid">
-      @for (formation of formations; track formation.school) {
-        <div class="form-card" [class.featured]="formation.featured" appReveal>
-          <div class="form-period">{{ formation.period }}</div>
-          <div class="form-school">{{ formation.school }}</div>
-          <div class="form-degree">{{ formation.degree }}</div>
-          <div class="form-tags">
-            @for (tag of formation.tags; track tag) {
-              <span class="form-tag">{{ tag }}</span>
-            }
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-label">// 07 — Contact</div>
-    <h2 class="section-title">Travaillons <span>ensemble</span></h2>
-    <div class="contact-grid">
-      <div>
-        <div class="contact-text" appReveal><p>Vous avez un projet mobile, une solution IoT à développer, ou besoin d'un développeur Full Stack motivé ? Je reste ouvert aux missions freelance et aux nouvelles opportunités.</p></div>
-        <div class="contact-items">
-          <a class="contact-item" [href]="contact.phoneHref" appReveal><div class="c-icon">📞</div><div><div class="c-label">Téléphone</div><div class="c-val">{{ contact.phone }}</div></div></a>
-          <a class="contact-item" [href]="contact.emailHref" appReveal><div class="c-icon">✉</div><div><div class="c-label">Email</div><div class="c-val">{{ contact.email }}</div></div></a>
-          <div class="contact-item" appReveal><div class="c-icon">📍</div><div><div class="c-label">Localisation</div><div class="c-val">{{ contact.address }}</div></div></div>
-        </div>
-      </div>
-      <div class="contact-cta" appReveal>
-        <h3>Prêt à démarrer ?</h3>
-        <p>Que ce soit pour un projet de quelques semaines ou une mission longue durée, discutons de la façon dont je peux apporter de la valeur à votre équipe.</p>
-        <a [href]="contact.emailHref" class="btn-primary">Envoyer un message</a>
+            </div>
+          </a>
+        }
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo"><span>MD</span> · Moustapha Dieng</div>
-  <div class="footer-credit">Développeur Full Stack · Mobile · IIOT — Dakar, Sénégal © {{ year }}</div>
+  <!-- PARCOURS -->
+  <section class="section section-alt" id="parcours">
+    <div class="container">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Parcours</span>
+        <h2>Expérience professionnelle</h2>
+      </div>
+      <div class="timeline">
+        @for (xp of experiences; track xp.company) {
+          <article class="xp" appReveal>
+            <div class="xp-side">
+              <span class="xp-period">{{ xp.period }}</span>
+              <h3>{{ xp.company }}</h3>
+              <span class="xp-role">{{ xp.role }}</span>
+              <div class="xp-badges">
+                @for (badge of xp.badges; track badge.label) {
+                  <span class="tag" [class]="badge.kind">{{ badge.label }}</span>
+                }
+              </div>
+            </div>
+            <div class="xp-projects">
+              @for (project of xp.projects; track project.name) {
+                <div class="xp-project">
+                  <div class="xp-project-head">
+                    <h4>{{ project.icon }} {{ project.name }}</h4>
+                    @if (project.url; as url) {
+                      <a class="link" [href]="url" target="_blank" rel="noopener">Voir en ligne ↗</a>
+                    }
+                  </div>
+                  <p class="xp-summary">{{ project.summary }}</p>
+                  <ul>
+                    @for (bullet of project.bullets; track bullet) {
+                      <li>{{ bullet }}</li>
+                    }
+                  </ul>
+                  @if (project.techs.length) {
+                    <div class="chips">
+                      @for (tech of project.techs; track tech) {
+                        <span class="chip">{{ tech }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="section" id="competences">
+    <div class="container">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Compétences</span>
+        <h2>Mon stack technique</h2>
+      </div>
+      <div class="skills-grid">
+        @for (group of skillGroups; track group.title) {
+          <div class="skill-card" appReveal>
+            <h3>{{ group.title }}</h3>
+            <div class="chips">
+              @for (skill of group.skills; track skill) {
+                <span class="chip chip-lg">{{ skill }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTRES PROJETS -->
+  <section class="section section-alt" id="projets">
+    <div class="container">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Projets</span>
+        <h2>Autres réalisations</h2>
+        <p>IoT, industrie, finance et éducation.</p>
+      </div>
+      <div class="projects-grid">
+        @for (project of otherProjects; track project.name) {
+          <article class="project-card" appReveal>
+            <span class="project-icon">{{ project.icon }}</span>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="chips">
+              @for (tech of project.techs; track tech) {
+                <span class="chip">{{ tech }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS & FORMATION -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div appReveal>
+        <span class="eyebrow">À propos</span>
+        <h2>Du terrain, pas seulement des démos</h2>
+        <p class="about-text">
+          Passionné par les solutions numériques qui ont un impact réel, je construis des applications qui
+          fonctionnent sur le terrain. Depuis 2025, je développe chez <strong>JANT TECH</strong> des applications
+          mobiles publiées sur les stores : covoiturage, gestion de boutiques, cartes de visite digitales, santé.
+        </p>
+        <p class="about-text">
+          Formé à <strong>Simplon Sénégal</strong> en Fullstack, IIOT et automates Siemens S7-1200, je m'intéresse
+          particulièrement à l'énergie, la santé et l'industrie. Mon approche : code propre, architecture solide,
+          produits livrés.
+        </p>
+      </div>
+      <div class="formation-card" appReveal>
+        <h3>Formation</h3>
+        @for (formation of formations; track formation.school) {
+          <div class="formation">
+            <span class="formation-period">{{ formation.period }}</span>
+            <h4>{{ formation.school }}</h4>
+            <p>{{ formation.degree }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-card" appReveal>
+        <span class="eyebrow eyebrow-light">Contact</span>
+        <h2>Un projet d'application ? Parlons-en.</h2>
+        <p>Je reste ouvert aux missions freelance et aux nouvelles opportunités.</p>
+        <div class="contact-actions">
+          <a class="btn btn-light" [href]="contact.emailHref">{{ contact.email }}</a>
+          <a class="btn btn-outline-light" [href]="contact.phoneHref">{{ contact.phone }}</a>
+        </div>
+        <span class="contact-address">{{ contact.address }}</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© {{ year }} Moustapha Dieng</span>
+    <span>Développeur Full Stack &amp; Mobile — Dakar, Sénégal</span>
+  </div>
 </footer>

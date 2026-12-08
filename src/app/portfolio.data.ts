@@ -1,12 +1,10 @@
-export interface Skill {
-  readonly name: string;
-  readonly level: number;
-}
-
 export interface SkillGroup {
   readonly title: string;
-  readonly skills: readonly Skill[];
+  readonly skills: readonly string[];
 }
+
+/** Application mobile publiée sur les stores, ou encore en développement. */
+export type MobileStatus = 'stores' | 'in-progress';
 
 export interface ExperienceProject {
   readonly icon: string;
@@ -15,8 +13,9 @@ export interface ExperienceProject {
   readonly bullets: readonly string[];
   readonly techs: readonly string[];
   readonly url?: string;
-  /** Capture d'écran affichée dans la section « En ligne » */
+  /** Capture d'écran affichée dans la section « Applications » */
   readonly image?: string;
+  readonly mobile?: MobileStatus;
 }
 
 export interface Experience {
@@ -34,8 +33,9 @@ export interface Project {
   readonly description: string;
   readonly techs: readonly string[];
   readonly url?: string;
-  /** Capture d'écran affichée dans la section « En ligne » */
+  /** Capture d'écran affichée dans la section « Applications » */
   readonly image?: string;
+  readonly mobile?: MobileStatus;
 }
 
 export interface Formation {
@@ -60,35 +60,35 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     title: 'Frontend & Mobile',
     skills: [
-      { name: 'Ionic / Angular', level: 92 },
-      { name: 'React', level: 80 },
-      { name: 'Flutter', level: 72 },
-      { name: 'HTML / CSS / JS', level: 90 }
+      'Ionic / Angular',
+      'React',
+      'Flutter',
+      'HTML / CSS / JS'
     ]
   },
   {
     title: 'Backend & API',
     skills: [
-      { name: 'PHP / Laravel', level: 88 },
-      { name: 'Node.js', level: 86 },
-      { name: 'Spring Boot', level: 68 },
-      { name: 'Python', level: 70 }
+      'PHP / Laravel',
+      'Node.js',
+      'Spring Boot',
+      'Python'
     ]
   },
   {
     title: 'Bases de données',
     skills: [
-      { name: 'MySQL', level: 88 },
-      { name: 'PostgreSQL', level: 82 },
-      { name: 'MongoDB', level: 82 }
+      'MySQL',
+      'PostgreSQL',
+      'MongoDB'
     ]
   },
   {
     title: 'IoT / IIOT & Industrie',
     skills: [
-      { name: 'IoT / IIOT', level: 78 },
-      { name: 'Automates Siemens S7-1200', level: 72 },
-      { name: 'Capteurs & temps réel', level: 75 }
+      'IoT / IIOT',
+      'Automates Siemens S7-1200',
+      'Capteurs & temps réel'
     ]
   }
 ];
@@ -106,12 +106,12 @@ export const EXPERIENCES: readonly Experience[] = [
         summary: 'Application mobile de covoiturage',
         bullets: [
           'Met en relation chauffeurs et passagers partout à Dakar, sur le modèle de Yango',
-          'Réservation d’un trajet en quelques secondes, espace chauffeurs et offre Pro Mobility',
-          'Application publiée sur les stores'
+          'Réservation d’un trajet en quelques secondes, espace chauffeurs et offre Pro Mobility'
         ],
         techs: [],
         url: 'https://letsgomobility.sn/',
-        image: 'assets/letsgo.webp'
+        image: 'assets/letsgo.webp',
+        mobile: 'stores'
       },
       {
         icon: '💳',
@@ -123,7 +123,8 @@ export const EXPERIENCES: readonly Experience[] = [
         ],
         techs: [],
         url: 'https://neguscard.sentech.pro/#/public/login',
-        image: 'assets/negus.webp'
+        image: 'assets/negus.webp',
+        mobile: 'stores'
       },
       {
         icon: '🛍️',
@@ -131,11 +132,12 @@ export const EXPERIENCES: readonly Experience[] = [
         summary: 'Application mobile de gestion de boutiques',
         bullets: [
           'Gestion des boutiques depuis le mobile et le web',
-          'Application en production, installable sur ordinateur et téléphone'
+          'Disponible sur le web, l’App Store et Google Play'
         ],
         techs: [],
         url: 'https://bi.jant.tech/#/public',
-        image: 'assets/jant-bi.webp'
+        image: 'assets/jant-bi.webp',
+        mobile: 'stores'
       },
       {
         icon: '🚗',
@@ -159,7 +161,8 @@ export const EXPERIENCES: readonly Experience[] = [
         ],
         techs: ['Ionic', 'PHP', 'API REST', 'MySQL', 'PostgreSQL'],
         url: 'https://pharma.jant.tech/3.3.5/#/public/login',
-        image: 'assets/jant-pharma.webp'
+        image: 'assets/jant-pharma.webp',
+        mobile: 'stores'
       }
     ]
   },
@@ -194,7 +197,8 @@ export const EXPERIENCES: readonly Experience[] = [
         ],
         techs: ['Laravel', 'MySQL', 'API REST'],
         url: 'https://yakalma.gandal.tech/public',
-        image: 'assets/yakalma.webp'
+        image: 'assets/yakalma.webp',
+        mobile: 'in-progress'
       }
     ]
   }
@@ -209,7 +213,8 @@ export const PROJECTS: readonly Project[] = [
       'Plateforme immobilière au Sénégal : achat, location et publication de biens vérifiés (appartements, villas, terrains, bureaux) à Dakar, Saly, Thiès et Saint-Louis, avec un espace propriétaires et agences.',
     techs: [],
     url: 'https://immoforge.gandal.tech/public',
-    image: 'assets/immoforge.webp'
+    image: 'assets/immoforge.webp',
+    mobile: 'in-progress'
   },
   {
     icon: '⛽',
