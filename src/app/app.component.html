@@ -4,7 +4,11 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo"><span>MD</span> · Portfolio</div>
-  <div class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links"
+          [attr.aria-expanded]="menuOpen()" [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
     <a href="#about">À propos</a>
     <a href="#skills">Compétences</a>
     <a href="#experience">Expériences</a>

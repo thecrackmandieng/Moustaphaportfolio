@@ -62,6 +62,7 @@ export class AppComponent {
   ] as const;
   readonly speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
   readonly audioPlayed = signal(false);
+  readonly menuOpen = signal(false);
 
   private readonly cursor = viewChild.required<ElementRef<HTMLElement>>('cursor');
   private readonly ring = viewChild.required<ElementRef<HTMLElement>>('cursorRing');
@@ -71,7 +72,11 @@ export class AppComponent {
     const destroyRef = inject(DestroyRef);
 
     // Le curseur bouge à chaque pixel : on reste hors zone pour ne déclencher aucune détection de changement.
-    afterNextRender(() =>
+    afterNextRender(() => {
+      // Sur écran tactile, le curseur personnalisé est masqué : inutile de faire tourner l'animation.
+      if (!matchMedia('(hover: hover)').matches) {
+        return;
+      }
       zone.runOutsideAngular(() => {
         const cursor = this.cursor().nativeElement;
         const ring = this.ring().nativeElement;
@@ -112,8 +117,8 @@ export class AppComponent {
           document.removeEventListener('mouseover', onHover);
           document.removeEventListener('mouseout', onHover);
         });
-      })
-    );
+      });
+    });
   }
 
   speakIntro(): void {
