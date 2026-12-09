@@ -1,15 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CountUpDirective } from './count-up.directive';
 import {
   CONTACT,
   EXPERIENCES,
   FORMATIONS,
   PROJECTS,
-  SKILL_GROUPS,
-  YEARS_OF_EXPERIENCE
+  SKILL_GROUPS
 } from './portfolio.data';
-import { RevealDirective } from './reveal.directive';
-import { SpotlightDirective } from './spotlight.directive';
 
 const ALL_PROJECTS = [...EXPERIENCES.flatMap((xp) => xp.projects), ...PROJECTS];
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.skills);
@@ -30,7 +26,6 @@ const INTRO_TEXT =
 
 @Component({
   selector: 'app-root',
-  imports: [RevealDirective, CountUpDirective, SpotlightDirective],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -39,22 +34,20 @@ export class AppComponent {
   readonly current = EXPERIENCES[0];
   readonly experiences = EXPERIENCES;
   readonly skillGroups = SKILL_GROUPS;
-  readonly skills = ALL_SKILLS;
   readonly formations = FORMATIONS;
   readonly liveApps = LIVE_APPS;
   readonly otherProjects = PROJECTS.filter((project) => !project.image);
   readonly storeAppsCount = LIVE_APPS.filter((app) => app.mobile === 'stores').length;
+  /** Trois colonnes décalées pour le mur de captures du hero. */
+  readonly wallColumns = [0, 2, 4].map((offset) => [...LIVE_APPS.slice(offset), ...LIVE_APPS.slice(0, offset)]);
   readonly year = new Date().getFullYear();
-  readonly stats = [
-    { value: LIVE_APPS.length, label: 'Applications en production' },
-    { value: this.storeAppsCount, label: 'Apps sur App Store & Google Play' },
-    { value: ALL_SKILLS.length, label: 'Technologies maîtrisées' },
-    { value: YEARS_OF_EXPERIENCE, label: "Années d'expérience" }
-  ] as const;
   readonly speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
   readonly menuOpen = signal(false);
   readonly speaking = signal(false);
   readonly audioLabel = computed(() => (this.speaking() ? 'Arrêter la présentation' : 'Écouter ma présentation'));
+  readonly selected = signal(0);
+  readonly selectedApp = computed(() => LIVE_APPS[this.selected()]);
 
   toggleIntro(): void {
     speechSynthesis.cancel();

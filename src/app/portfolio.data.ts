@@ -54,8 +54,6 @@ export const CONTACT = {
   address: 'Dakar Parcelle Assénie, Rue 26'
 } as const;
 
-export const YEARS_OF_EXPERIENCE = 2;
-
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     title: 'Frontend & Mobile',
