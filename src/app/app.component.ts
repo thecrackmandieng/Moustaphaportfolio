@@ -50,12 +50,17 @@ export class AppComponent {
   readonly speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   readonly menuOpen = signal(false);
-  readonly speaking = signal(false);
-  readonly audioLabel = computed(() => (this.speaking() ? 'Arrêter la présentation' : 'Écouter ma présentation'));
+  /** Présentation en cours : française (synthèse vocale) ou wolof (enregistrement). */
+  readonly playing = signal<'fr' | 'wo' | null>(null);
+  readonly frPlaying = computed(() => this.playing() === 'fr');
+  readonly woPlaying = computed(() => this.playing() === 'wo');
+  readonly frLabel = computed(() => (this.frPlaying() ? 'Arrêter' : 'Écouter en français'));
+  readonly woLabel = computed(() => (this.woPlaying() ? 'Taxawal' : 'Dégg ko ci wolof'));
   readonly selected = signal(0);
   readonly selectedApp = computed(() => LIVE_APPS[this.selected()]);
 
   private music?: HTMLAudioElement;
+  private wolof?: HTMLAudioElement;
   private voiceTimer = 0;
   private fadeTimer = 0;
 
@@ -66,9 +71,24 @@ export class AppComponent {
     }
   }
 
+  toggleWolof(): void {
+    const wasPlaying = this.woPlaying();
+    this.stopIntro();
+    if (wasPlaying) {
+      return;
+    }
+    // Voix enregistrée, carillon et musique déjà mixés dans un seul fichier.
+    this.wolof ??= new Audio('assets/presentation-wolof.mp3');
+    this.wolof.currentTime = 0;
+    this.wolof.onended = () => this.stopIntro();
+    void this.wolof.play();
+    this.playing.set('wo');
+  }
+
   toggleIntro(): void {
-    if (this.speaking()) {
-      this.stopIntro();
+    const wasPlaying = this.frPlaying();
+    this.stopIntro();
+    if (wasPlaying) {
       return;
     }
     clearInterval(this.fadeTimer);
@@ -103,13 +123,14 @@ export class AppComponent {
         speechSynthesis.speak(utterance);
       });
     }, VOICE_DELAY_MS);
-    this.speaking.set(true);
+    this.playing.set('fr');
   }
 
   stopIntro(): void {
     clearTimeout(this.voiceTimer);
     speechSynthesis.cancel();
-    this.speaking.set(false);
+    this.wolof?.pause();
+    this.playing.set(null);
     const music = this.music;
     if (!music) {
       return;

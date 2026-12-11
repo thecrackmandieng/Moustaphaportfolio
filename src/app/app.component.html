@@ -29,11 +29,16 @@
           <a class="btn btn-sun" href="#apps">Voir les applications</a>
           <a class="btn btn-line" [href]="contact.emailHref">M'écrire</a>
         </div>
-        @if (speechSupported) {
-          <button class="audio-btn" type="button" [class.playing]="speaking()" (click)="toggleIntro()">
-            <span class="audio-icon"><i></i><i></i><i></i></span>{{ audioLabel() }}
+        <div class="audio-actions">
+          @if (speechSupported) {
+            <button class="audio-btn" type="button" [class.playing]="frPlaying()" (click)="toggleIntro()">
+              <span class="audio-icon"><i></i><i></i><i></i></span>{{ frLabel() }}
+            </button>
+          }
+          <button class="audio-btn" type="button" lang="wo" [class.playing]="woPlaying()" (click)="toggleWolof()">
+            <span class="audio-icon"><i></i><i></i><i></i></span>{{ woLabel() }}
           </button>
-        }
+        </div>
       </div>
     </div>
 
